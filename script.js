@@ -215,4 +215,16 @@ if (contactForm) {
   window.addEventListener("resize", function () {
     if (window.innerWidth > 640) setOpen(false);
   });
+
+  // The menu button is only shown at the top of the page; as soon as the page scrolls it hides.
+  function syncButtonVisibility() {
+    var y = window.pageYOffset || 0;
+    if (header.classList.contains("menu-open") || y < 40) {
+      header.classList.remove("toggle-hidden");
+    } else {
+      header.classList.add("toggle-hidden");
+    }
+  }
+  window.addEventListener("scroll", syncButtonVisibility, { passive: true });
+  syncButtonVisibility();
 })();
