@@ -2144,6 +2144,13 @@ img {
     font-size: 30px;
     box-shadow: none;
   }
-  .belief-header { align-items: center; text-align: center; gap: 0.8rem; margin-bottom: 0.9rem; }
+  /* Bible Reference button goes after the text */
+  .belief-card { display: flex; flex-direction: column; }
+  .belief-card > * { order: 2; }
+  .belief-card > .belief-number { order: 0; }
+  .belief-header { display: contents; }
+  .belief-header h3 { order: 1; text-align: center; margin-bottom: 0.9rem; }
+  .belief-header .belief-reference { order: 3; align-self: center; margin-top: 1.3rem; }
+  .belief-card > p { margin-top: 0; }
   .belief-header h3 { color: #2F2E2E; }
 }
