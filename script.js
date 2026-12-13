@@ -113,7 +113,12 @@ if (contactForm) {
 
   function show(i) {
     current = (i + items.length) % items.length;
-    img.src = items[current].src;
+    var full = items[current].src;
+    var small = full.replace(/^images\//, "images/m/");
+    var phone = window.matchMedia && window.matchMedia("(max-width: 640px)").matches;
+    var first = phone ? small : full, second = phone ? full : small;
+    img.onerror = function () { img.onerror = null; img.src = second; };
+    img.src = first;
     img.alt = items[current].alt;
     count.textContent = (current + 1) + " / " + items.length;
   }
