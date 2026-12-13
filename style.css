@@ -2192,3 +2192,15 @@ img {
   .vision-intro-text > p,
   .vision-intro-text > ul li { text-align: justify; line-height: 1.45; }
 }
+
+/* ---------- Our History: phone view ---------- */
+@media (max-width: 640px) {
+  .history-hero { min-height: 130px; padding: 1.6rem 1.6rem; }
+  .history-hero-box { max-width: none; padding: 1.1rem 1rem; transform: none; box-shadow: 0 6px 16px rgba(0,0,0,.3); }
+  .history-hero-box h1 { font-size: 38px; line-height: 1.1; text-shadow: 2px 2px 0 var(--white), 4px 4px 4px rgba(0,0,0,.35); }
+  .history-tagline { padding: 0.8rem 1rem 0.7rem; }
+  .history-tagline-label { font-size: 24px; font-weight: 400; letter-spacing: 0; line-height: 1.2; }
+  .history-tagline-sub { font-size: 18px; font-weight: 400; line-height: 1.25; }
+  .history-gallery { padding-top: 0; padding-bottom: 0; }
+  .history-gallery-img { width: 100%; }
+}
