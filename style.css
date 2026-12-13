@@ -625,6 +625,14 @@ nav a.active {
   background: none;
 }
 
+.page-hero.our-belief-hero h1 {
+  color: #F3F6F4;
+  text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.5), 8px 8px 8px rgba(0, 0, 0, 0.45);
+  font-family: "Overlock", Georgia, serif;
+  font-weight: 700;
+  font-size: 65px;
+}
+
 .page-hero.ministry-vision-hero h1 {
   color: #0B2817;
   text-shadow: 3px 3px 0 var(--white), 8px 8px 6px rgba(0, 0, 0, 0.35);
@@ -951,8 +959,10 @@ main p {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.75rem;
-  font-weight: bold;
+  font-family: "Avenir", "Avenir Next", "Nunito Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 1;
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
   z-index: 1;
 }
@@ -968,8 +978,15 @@ main p {
 
 .belief-header h3 {
   margin: 0;
-  font-size: 1.5rem;
+  font-family: "Overlock", Georgia, serif;
+  font-weight: 700;
+  font-size: 24px;
   color: var(--deep-green);
+}
+
+.belief-reference,
+.btn-download {
+  font-family: "Overlock", Georgia, serif;
 }
 
 .belief-reference {
@@ -989,6 +1006,13 @@ main p {
 
 .belief-lead {
   margin: 0 0 0.5rem;
+}
+
+.belief-card p,
+.belief-card li {
+  font-family: "Overlock", Georgia, serif;
+  font-weight: 400;
+  font-size: 18px;
 }
 
 .belief-card ul + .belief-lead {
@@ -2067,4 +2091,59 @@ img {
     font-size: 16px;
     color: #0B2817;
   }
+}
+
+/* ---------- Our Belief: phone view ---------- */
+@media (max-width: 640px) {
+  .page-hero.our-belief-hero { min-height: 200px; }
+  .page-hero.our-belief-hero h1 {
+    font-size: 38px;
+    text-shadow: 0 0 3px rgba(0, 0, 0, 0.9), 0 2px 8px rgba(0, 0, 0, 0.7);
+  }
+
+  /* The Download button sits on top of the first wave photo, like the design */
+  .beliefs-intro {
+    position: relative;
+    z-index: 3;
+    height: 90px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 9px;
+  }
+  .beliefs-intro + .beliefs-photo-group {
+    margin-top: -90px;
+    padding-top: 90px;
+  }
+  .btn-download {
+    background: #0B2817;
+    padding: 0.8rem 1.4rem;
+    font-size: 20px;
+    gap: 0.75rem;
+  }
+  .btn-download span {
+    display: inline-block;
+    width: 24px;
+    height: 30px;
+    font-size: 0;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 30'><path d='M12 2V22M3 14L12 23L21 14M2 28H22' stroke='white' stroke-width='1.6' fill='none'/></svg>") center / contain no-repeat;
+  }
+
+  .beliefs-photo-group { padding-left: 0.875rem; padding-right: 0.875rem; }
+  .belief-card { padding: 0.9rem 1.25rem 1.5rem; margin-bottom: 1.5rem; }
+  .belief-number {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 0.7rem;
+    background: #123E24;
+    font-size: 30px;
+    box-shadow: none;
+  }
+  .belief-header { align-items: center; text-align: center; gap: 0.8rem; margin-bottom: 0.9rem; }
+  .belief-header h3 { color: #2F2E2E; }
 }
