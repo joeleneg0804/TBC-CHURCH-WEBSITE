@@ -597,13 +597,15 @@ nav a.active {
 .hero-tagline {
   background: rgba(233, 189, 102, 0.6);
   text-align: center;
-  padding: 1.1rem 1.5rem;
+  padding: 0.4rem 1.5rem;
 }
 
 .hero-tagline p {
   margin: 0;
+  line-height: 1.2;
   color: var(--deep-green);
-  font-size: 1.1rem;
+  font-family: "Overlock", Georgia, serif;
+  font-size: 30px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -682,17 +684,17 @@ nav a.active {
 
 .verse-tag-ref {
   margin: 0 0 1.25rem;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Futura", "Jost", "Century Gothic", "Trebuchet MS", Arial, sans-serif;
   font-style: italic;
   font-weight: bold;
   color: var(--ink);
-  font-size: 1.2rem;
-  line-height: 1.3;
+  font-size: 16px;
+  line-height: 1.4;
 }
 
 .verse-tag-text {
   margin: 0;
-  font-family: "Futura", "Trebuchet MS", Arial, sans-serif;
+  font-family: "Futura", "Jost", "Century Gothic", "Trebuchet MS", Arial, sans-serif;
   font-style: italic;
   font-weight: bold;
   color: var(--ink);
@@ -2153,4 +2155,40 @@ img {
   .belief-header .belief-reference { order: 3; align-self: center; margin-top: 1.3rem; }
   .belief-card > p { margin-top: 0; }
   .belief-header h3 { color: #2F2E2E; }
+}
+
+/* ---------- Our Ministry Vision: phone view ---------- */
+@media (max-width: 640px) {
+  .page-hero.ministry-vision-hero { min-height: 100px; }
+  .page-hero.ministry-vision-hero .photo-hero-overlay { padding: 1.1rem 1rem; }
+  .page-hero.ministry-vision-hero h1 {
+    font-size: 34px;
+    line-height: 1.15;
+    text-shadow: 2px 2px 0 var(--white), 4px 4px 4px rgba(0, 0, 0, 0.35);
+  }
+  .hero-tagline { padding: 0.8rem 1rem; }
+  .hero-tagline p {
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.2;
+  }
+  .vision-intro { padding-top: 1.3rem; }
+  .vision-intro-media,
+  .vision-intro-text { width: 100%; }
+  .vision-intro-media img { max-width: 250px; }
+
+  /* Verse card: full width, both verses together, justified */
+  .verse-tag {
+    max-width: none;
+    margin-top: 1.1rem;
+    padding: 1rem 0.9rem 1.2rem;
+  }
+  .verse-tag-ref { margin-bottom: 0.35rem; }
+  .verse-tag-text { text-align: justify; line-height: 1.45; }
+  .verse-tag-divider { border: 0; margin: 1.6rem auto 1.2rem; }
+
+  /* Long text: justified, tighter lines */
+  .vision-intro-text > p,
+  .vision-intro-text > ul li { text-align: justify; line-height: 1.45; }
 }
