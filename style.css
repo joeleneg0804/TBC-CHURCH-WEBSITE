@@ -2204,3 +2204,40 @@ img {
   .history-gallery { padding-top: 0; padding-bottom: 0; }
   .history-gallery-img { width: 100%; }
 }
+
+/* ---------- Gallery: phone view (festive + fast) ---------- */
+.collage-photo-frame picture { display: contents; }
+.collage-photo-frame { background: #2b2540; } /* soft placeholder while a photo loads */
+
+@media (max-width: 640px) {
+  /* no blurred duplicate layer: each photo is downloaded once */
+  .collage-bg { display: none; }
+
+  .photo-collage {
+    padding: 3.6rem 0 3rem;
+    gap: 2.2rem 0;
+    background-size: 220px 220px, auto, auto;
+  }
+
+  /* bunting garland across the top */
+  .photo-collage::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 38px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='38'%3E%3Cpath d='M0 3Q100 14 200 3' stroke='%23f5e6b3' stroke-width='2' fill='none'/%3E%3Cpath d='M4 5h32l-16 30z' fill='%23e63946'/%3E%3Cpath d='M44 7h32l-16 30z' fill='%23f4c430'/%3E%3Cpath d='M84 8h32l-16 30z' fill='%232ec4b6'/%3E%3Cpath d='M124 7h32l-16 30z' fill='%237b2fbe'/%3E%3Cpath d='M164 5h32l-16 30z' fill='%23ff8fb1'/%3E%3C/svg%3E") 0 0 / 200px 38px repeat-x;
+    filter: drop-shadow(0 3px 2px rgba(0,0,0,.35));
+    pointer-events: none;
+  }
+
+  /* polaroid look: white mat, coloured edge, little caption space */
+  .collage-photo {
+    width: 86%;
+    min-width: 0;
+    padding: 0;
+    background: transparent;
+  }
+  /* show each photo at its own shape: no side bars, no layout jump (width/height set in HTML) */
+  .collage-photo-frame { aspect-ratio: auto; background: #2b2540; }
+  .collage-photo-frame .collage-fg { height: auto; object-fit: cover; }
+}
